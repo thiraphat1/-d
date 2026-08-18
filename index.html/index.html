@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<meta name="description" content="Element Match Lab เกมจับคู่ธาตุวิทยาศาสตร์ครบ 118 ธาตุ">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Element Match Lab</title>
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+  <button class="iconbtn" id="backBtn" aria-label="กลับ">←</button>
+  <div class="brand"><span class="logo">⚛</span><div><b>ELEMENT MATCH</b><small>SCIENCE LAB • 118 ELEMENTS</small></div></div>
+  <button class="iconbtn" id="installBtn" hidden>⬇</button>
+</header>
+
+<main>
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="orb">⚛</div>
+    <p class="eyebrow">LABORATORY // ONLINE & OFFLINE</p>
+    <h1>จับคู่ธาตุ<br><span>ให้ครบ 118 ธาตุ</span></h1>
+    <p>ฝึกจำสัญลักษณ์ ชื่อ และเลขอะตอม ผ่านเกมจับคู่ธีมวิทยาศาสตร์สีม่วง</p>
+    <div class="hero-actions"><button class="primary" data-screen="game">▶ เริ่มเกม</button><button class="secondary" data-screen="study">◎ ศึกษาธาตุ</button></div>
+  </div>
+  <div class="cards">
+    <button class="feature" data-screen="game"><strong>🎮 เกมจับคู่</strong><span>เลือกโหมดและระดับความยาก</span></button>
+    <button class="feature" data-screen="study"><strong>🔬 ห้องเรียน</strong><span>ค้นหาและดูข้อมูลทั้ง 118 ธาตุ</span></button>
+    <button class="feature" data-screen="periodic"><strong>▦ ตารางธาตุ</strong><span>สำรวจตำแหน่งและหมวดหมู่</span></button>
+    <button class="feature" data-screen="stats"><strong>🏆 สถิติ</strong><span>คะแนนสูงสุดและความก้าวหน้า</span></button>
+  </div>
+  <div class="offline"><i></i><span id="status">พร้อมใช้งาน</span><b>OFFLINE READY</b></div>
+</section>
+
+<section id="game" class="screen">
+  <div class="sectionhead"><div><p class="eyebrow">MATCHING LAB</p><h2>จับคู่ธาตุ</h2></div><button class="secondary small" id="newGame">↻ เกมใหม่</button></div>
+  <div class="game-options">
+    <label>โหมด<select id="mode"><option value="symbol-name">สัญลักษณ์ ↔ ชื่อไทย</option><option value="symbol-number">สัญลักษณ์ ↔ เลขอะตอม</option><option value="name-number">ชื่อไทย ↔ เลขอะตอม</option><option value="mixed">ผสมทุกแบบ</option></select></label>
+    <label>ความยาก<select id="difficulty"><option value="easy">ง่าย • 6 คู่</option><option value="normal" selected>ปกติ • 10 คู่</option><option value="hard">ยาก • 15 คู่</option><option value="expert">ผู้เชี่ยวชาญ • 20 คู่</option></select></label>
+  </div>
+  <div class="hud"><div>คะแนน <b id="score">0</b></div><div>เวลา <b id="timer">00:00</b></div><div>จับคู่ <b id="matched">0/10</b></div><div>คอมโบ <b id="combo">×0</b></div></div>
+  <div id="gameBoard" class="board"></div>
+  <div class="tip">💡 แตะการ์ด 2 ใบที่เป็นธาตุเดียวกันเพื่อจับคู่</div>
+</section>
+
+<section id="study" class="screen">
+  <div class="sectionhead"><div><p class="eyebrow">ELEMENT DATABASE</p><h2>ห้องเรียนธาตุ</h2></div><span class="pill">118 ELEMENTS</span></div>
+  <div class="searchrow"><input id="search" placeholder="ค้นหาชื่อ, สัญลักษณ์ หรือเลขอะตอม..." autocomplete="off"><select id="catFilter"><option value="">ทุกหมวด</option></select></div>
+  <div id="elementList" class="element-list"></div>
+</section>
+
+<section id="periodic" class="screen">
+  <div class="sectionhead"><div><p class="eyebrow">PERIODIC EXPLORER</p><h2>ตารางธาตุ</h2></div><span class="pill">118</span></div>
+  <div id="periodicGrid" class="periodic"></div>
+  <p class="tip">แตะธาตุเพื่อดูข้อมูล • แถวล่างคือแลนทาไนด์และแอกทิไนด์</p>
+</section>
+
+<section id="stats" class="screen">
+  <div class="sectionhead"><div><p class="eyebrow">PLAYER PROFILE</p><h2>สถิติของคุณ</h2></div></div>
+  <div class="stats-grid">
+    <div class="stat"><span>คะแนนสูงสุด</span><b id="bestScore">0</b></div><div class="stat"><span>เกมที่เล่น</span><b id="gamesPlayed">0</b></div>
+    <div class="stat"><span>จับคู่สำเร็จ</span><b id="totalMatched">0</b></div><div class="stat"><span>ความแม่นยำ</span><b id="accuracy">0%</b></div>
+  </div>
+  <div class="achievement"><b>🏅 เป้าหมายการเรียนรู้</b><p>เรียนรู้ให้ครบทั้ง 118 ธาตุ และทำคะแนนให้สูงขึ้นด้วยคอมโบ</p><div class="progress"><i id="progressBar"></i></div><small id="progressText">0 / 118 ธาตุ</small></div>
+  <button class="secondary danger" id="resetStats">ล้างสถิติ</button>
+</section>
+</main>
+
+<div id="modal" class="modal"><div class="modalbox"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<div id="toast" class="toast"></div>
+<nav class="bottomnav">
+ <button data-screen="home" class="navactive">⌂<span>หน้าหลัก</span></button><button data-screen="game">⚛<span>เล่นเกม</span></button><button data-screen="study">🔬<span>ศึกษา</span></button><button data-screen="stats">🏆<span>สถิติ</span></button>
+</nav>
+</div>
+<script src="app.js"></script>
+</body></html>
